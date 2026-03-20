@@ -1,0 +1,37 @@
+# Pedir la nota
+percentage = float (input("Enter your grade percentage: "))
+
+# Determinar la letra
+if percentage >=90:
+    letter = "A"
+elif percentage >=80:
+    letter = "B"
+elif percentage >=70:
+    letter = "C"
+elif percentage >=60:
+    letter = "D"
+else:
+    letter = "F"
+
+  # Calcular el signo (+o-)
+last_digit = int(percentage) %10
+sign = ""
+
+if letter != "F":
+    if last_digit >= 7:
+        sign = "+"
+    elif last_digit < 3:
+        sign = "-"
+
+    # No existe A+
+    if letter == "A" and sign == "+":
+        sign = ""
+
+#  Mostrar resultados 
+print(f"Your grade is: {letter}{sign}")
+
+# Ver si aprobó
+if percentage >= 70:
+    print("Congratulations! You passed the course!")
+else:
+    print("Keep trying! You can do better next time.")
